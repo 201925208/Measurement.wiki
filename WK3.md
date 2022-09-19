@@ -58,4 +58,60 @@
 
 ![14](https://user-images.githubusercontent.com/112931920/190948606-b2b1bfa7-735b-40ee-a9a3-1d5cf5dc9d24.JPG)
 
+**script**
+
+``install.packages(c("sf", "tmap", "tmaptools", "RSQLite", "tidyverse"), 
+                 repos = "https://www.stats.bris.ac.uk/R/")
+library(sf)
+shape <- st_read("C:/measure/wk1/statistical-gis-boundaries-london/statistical-gis-boundaries-london/ESRI/London_Borough_Excluding_MHW.shp")
+
+
+summary(shape)
+plot(shape)
+library(sf)
+shape %>% 
+  st_geometry() %>%
+  plot()
+
+library(tidyverse)
+mycsv <-  read_csv("C:/measure/wk1/fly-tipping-borough1.csv",skip = 1 ,locale=locale(encoding="latin1"))
+
+mycsv
+
+shape <- shape%>%
+  merge(.,
+        mycsv,
+        by.x="GSS_CODE", 
+        by.y="code")
+
+shape%>%
+  head(., n=10)
+
+library(tmap)
+tmap_mode("plot")
+# change the fill to your column name if different
+shape %>%
+  qtm(.,fill = "2011-12")
+
+shape %>%
+  st_write(.,"C:/measure/wk1/wk1.gpkg","fly-tipping-borough1.csv",
+           delete_layer=TRUE)
+
+library(readr)
+library(RSQLite)
+
+con <- dbConnect(RSQLite::SQLite(),dbname="C:/measure/wk1/wk1.gpkg")
+
+con %>%
+  dbListTables()
+
+con %>%
+  dbWriteTable(.,
+               "original_csv",
+               mycsv,
+               overwrite=TRUE)
+
+con %>% 
+  dbDisconnect()
+
 15. end
