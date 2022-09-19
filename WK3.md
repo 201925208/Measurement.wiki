@@ -60,57 +60,57 @@
 
 # **script**
 
-`install.packages(c("sf", "tmap", "tmaptools", "RSQLite", "tidyverse"), `
-                 `repos = "https://www.stats.bris.ac.uk/R/")`
-`library(sf)`
-`shape <- st_read("C:/measure/wk1/statistical-gis-boundaries-london/statistical-gis-boundaries-london/ESRI/London_Borough_Excluding_MHW.shp")`
+`install.packages(c("sf", "tmap", "tmaptools", "RSQLite", "tidyverse"), 
+                 repos = "https://www.stats.bris.ac.uk/R/")`
+`library(sf)
+shape <- st_read("C:/measure/wk1/statistical-gis-boundaries-london/statistical-gis-boundaries-london/ESRI/London_Borough_Excluding_MHW.shp")`
 
 
 `summary(shape)`
 `plot(shape)`
-`library(sf)`
-`shape %>% `
-  `st_geometry() %>%`
-  `plot()`
+`library(sf)
+`shape %>% 
+  st_geometry() %>%
+  plot()
 
-`library(tidyverse)`
-`mycsv <-  read_csv("C:/measure/wk1/fly-tipping-borough1.csv",skip = 1 ,locale=locale(encoding="latin1"))`
+`library(tidyverse)
+mycsv <-  read_csv("C:/measure/wk1/fly-tipping-borough1.csv",skip = 1 ,locale=locale(encoding="latin1"))`
 
 `mycsv`
 
-`shape <- shape%>%`
-  `merge(.,`
-        `mycsv,`
-        `by.x="GSS_CODE", `
-        `by.y="code")`
+`shape <- shape%>%
+  merge(.,
+        mycsv,
+        by.x="GSS_CODE", 
+        by.y="code")`
 
-`shape%>%`
-  `head(., n=10)`
+`shape%>%
+  head(., n=10)`
 
-`library(tmap)`
-`tmap_mode("plot")`
-`shape %>%`
-  `qtm(.,fill = "2011-12")`
+`library(tmap)
+tmap_mode("plot")
+shape %>%
+  qtm(.,fill = "2011-12")`
 
-`shape %>%`
-  `st_write(.,"C:/measure/wk1/wk1.gpkg","fly-tipping-borough1.csv",`
-           `delete_layer=TRUE)`
+`shape %>%
+  st_write(.,"C:/measure/wk1/wk1.gpkg","fly-tipping-borough1.csv",
+           delete_layer=TRUE)`
 
-`library(readr)`
-`library(RSQLite)`
+`library(readr)
+library(RSQLite)`
 
 `con <- dbConnect(RSQLite::SQLite(),dbname="C:/measure/wk1/wk1.gpkg")`
 
-`con %>%`
-  `dbListTables()`
+`con %>%
+  dbListTables()`
 
-`con %>%`
-  `dbWriteTable(.,`
-               `"original_csv",`
-               `mycsv,`
-               `overwrite=TRUE)`
+`con %>%
+  dbWriteTable(.,
+               "original_csv",
+               mycsv,
+               overwrite=TRUE)`
 
-`con %>% `
-  `dbDisconnect()`
+`con %>% 
+  dbDisconnect()`
 
 15. end
