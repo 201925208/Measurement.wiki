@@ -21,8 +21,7 @@
 
 4.map data
 
-![1](https://user-images.githubusercontent.com/112931920/198923075-518e7b44-e2dd-4657-9fba-469d551b9a84.png)
+![1](https://user-images.githubusercontent.com/112931920/198923415-9c7862ec-7f6d-420d-8799-36d70ca21955.png)
 
-![2](https://user-images.githubusercontent.com/112931920/198923092-ea1f3c81-58e1-49f5-9533-b5cf091c6304.png)
-![3](https://user-images.githubusercontent.com/112931920/198923098-3d5148ad-a70f-4003-b74b-42441497ed62.png)
-![4](https://user-images.githubusercontent.com/112931920/198923107-ab8626d3-84a2-4c79-ab52-1ac8d0bde142.png)
+![2](https://user-images.githubusercontent.com/112931920/198923421-1ece6325-f89c-4bbf-8cf1-4924cd21b15a.png)
+![3](https://user-images.githubusercontent.com/112931920/198923431-ccfdaf7c-970d-4178-9a1d-f23e0888c373.png)
